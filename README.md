@@ -17,6 +17,9 @@ Exposes the full Paymo REST API as MCP tools, consumible por agentes como **Clau
 
 No requiere instalación global. El agente lo ejecuta directamente via `uvx`.
 
+> **Importante:** usa siempre la URL Git completa `git+https://github.com/sistemasnegros/paymo-mcp.git` con `uvx --from`.
+> La forma corta `github.com/sistemasnegros/paymo-mcp` puede ser interpretada por `uvx` como una ruta local y fallar al resolver el paquete.
+
 ---
 
 ## Configuración del agente
@@ -30,7 +33,7 @@ En `~/.claude.json` o en el archivo de configuración del proyecto:
   "mcpServers": {
     "paymo-mcp": {
       "command": "uvx",
-      "args": ["--from", "github.com/sistemasnegros/paymo-mcp", "paymo-mcp", "--stdio"],
+      "args": ["--from", "git+https://github.com/sistemasnegros/paymo-mcp.git", "paymo-mcp", "--stdio"],
       "env": {
         "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
       }
@@ -49,7 +52,7 @@ En `opencode.json` o según la configuración del workspace:
     "paymo-mcp": {
       "enabled": true,
       "type": "local",
-      "command": ["uvx", "--from", "github.com/sistemasnegros/paymo-mcp", "paymo-mcp", "--stdio"],
+      "command": ["uvx", "--from", "git+https://github.com/sistemasnegros/paymo-mcp.git", "paymo-mcp", "--stdio"],
       "environment": {
         "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
       }
@@ -319,6 +322,7 @@ uv build              # genera dist/
 
 | Error | Causa |
 |---|---|
+| `Distribution not found at: file://.../github.com/sistemasnegros/paymo-mcp` | El comando usa `github.com/sistemasnegros/paymo-mcp`; cámbialo por `git+https://github.com/sistemasnegros/paymo-mcp.git` |
 | `PAYMO_API_KEY environment variable is not set` | La variable no está definida en la config del agente |
 | `409 Conflict` al start_timer | El usuario ya tiene un timer activo |
 | `duration is in seconds` | Paymo espera segundos, no horas |
