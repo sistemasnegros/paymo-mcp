@@ -30,7 +30,7 @@ En `~/.claude.json` o en el archivo de configuración del proyecto:
   "mcpServers": {
     "paymo-mcp": {
       "command": "uvx",
-      "args": ["--from", "github.com/<user>/paymo-mcp", "paymo-mcp", "--stdio"],
+      "args": ["--from", "github.com/sistemasnegros/paymo-mcp", "paymo-mcp", "--stdio"],
       "env": {
         "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
       }
@@ -49,7 +49,7 @@ En `opencode.json` o según la configuración del workspace:
     "paymo-mcp": {
       "enabled": true,
       "type": "local",
-      "command": ["uvx", "--from", "github.com/<user>/paymo-mcp", "paymo-mcp", "--stdio"],
+      "command": ["uvx", "--from", "github.com/sistemasnegros/paymo-mcp", "paymo-mcp", "--stdio"],
       "environment": {
         "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
       }
