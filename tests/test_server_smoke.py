@@ -43,6 +43,17 @@ def _send_jsonrpc(proc: subprocess.Popen, method: str, params: dict | None = Non
 class TestMcpServerSmoke:
     """Smoke tests for the MCP server stdio transport."""
 
+    def test_mcp_sdk_dependency_is_bounded_to_v1(self):
+        """Fresh uvx resolutions must not select the incompatible SDK v2."""
+        pyproject = Path(__file__).parent.parent / "pyproject.toml"
+        dependency = next(
+            line.strip()
+            for line in pyproject.read_text(encoding="utf-8").splitlines()
+            if '"mcp[cli]' in line
+        )
+
+        assert "<2" in dependency
+
     def test_server_starts_and_responds_to_initialize(self):
         """Verify the server starts, accepts initialize, and returns protocol response."""
         env = dict(os.environ)

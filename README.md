@@ -44,17 +44,25 @@ En `~/.claude.json` o en el archivo de configuración del proyecto:
 
 ### OpenCode
 
-En `opencode.json` o según la configuración del workspace:
+En `opencode.json` o según la configuración del workspace. OpenCode V2 define
+los servidores dentro de `mcp.servers`:
 
 ```json
 {
+  "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "paymo-mcp": {
-      "enabled": true,
-      "type": "local",
-      "command": ["uvx", "--from", "git+https://github.com/sistemasnegros/paymo-mcp.git", "paymo-mcp", "--stdio"],
-      "environment": {
-        "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
+    "servers": {
+      "paymo-mcp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "git+https://github.com/sistemasnegros/paymo-mcp.git",
+          "paymo-mcp"
+        ],
+        "environment": {
+          "PAYMO_API_KEY": "{env:PAYMO_API_KEY}"
+        }
       }
     }
   }
@@ -75,6 +83,15 @@ En `opencode.json` o según la configuración del workspace:
 |---|---|---|
 | `PAYMO_BASE_URL` | `https://app.paymoapp.com/api/` | Sobrescribe la base URL (útil para testing) |
 | `PAYMO_TIMEOUT` | `30` | Timeout en segundos para cada request |
+
+### Compatibilidad con OpenCode
+
+El servidor usa `FastMCP` del SDK MCP Python v1. La dependencia está acotada a
+`mcp<2` para que una instalación nueva con `uvx` no resuelva la API incompatible
+de MCP SDK v2. Si el log muestra `No module named 'mcp.server.fastmcp'`, es un
+fallo de arranque/dependencias, anterior a la autenticación y a cualquier
+petición a Paymo. Verifica `opencode mcp list` y que OpenCode esté usando una
+versión actualizada de este paquete.
 
 ---
 
